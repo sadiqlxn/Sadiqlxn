@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Answer Mixer</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #fafafa;
+      padding: 20px;
+      text-align: center;
+    }
+    .box {
+      background: white;
+      padding: 20px;
+      width: 330px;
+      margin: auto;
+      border-radius: 10px;
+      box-shadow: 0px 0px 8px #bbb;
+    }
+    input {
+      width: 90%;
+      padding: 8px;
+      margin: 7px;
+      border: 1px solid #aaa;
+      border-radius: 5px;
+    }
+    button {
+      margin-top: 10px;
+      padding: 10px 20px;
+      background: black;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Fill the Questions 👇</h2>
+
+  <div class="box">
+    <input id="q1" placeholder="Your favourite food?">
+    <input id="q2" placeholder="Your best friend?">
+    <input id="q3" placeholder="Your crush name?">
+    <input id="q4" placeholder="Most disgusting thing?">
+    <input id="q5" placeholder="Which celebrity your father looks like?">
+    <input id="q6" placeholder="Your type?">
+
+    <button onclick="mix()">Mix!</button>
+
+    <p id="result" style="margin-top:20px; font-weight:bold;"></p>
+  </div>
+
+<script>
+function mix() {
+  // Get user answers
+  let a1 = document.getElementById("q1").value;
+  let a2 = document.getElementById("q2").value;
+  let a3 = document.getElementById("q3").value;
+  let a4 = document.getElementById("q4").value;
+  let a5 = document.getElementById("q5").value;
+  let a6 = document.getElementById("q6").value;
+
+  // Put all answers in array
+  let arr = [a1, a2, a3, a4, a5, a6];
+
+  // Shuffle answers
+  let mixed = arr.sort(() => Math.random() - 0.5);
+
+  // Generate funny mixed output
+  let output = `
+    Your favourite food is actually: <b>${mixed[0]}</b><br><br>
+    Your best friend is actually: <b>${mixed[1]}</b><br><br>
+    Your crush is actually: <b>${mixed[2]}</b><br><br>
+    The most disgusting thing is actually: <b>${mixed[3]}</b><br><br>
+    Your father's celebrity twin is actually: <b>${mixed[4]}</b><br><br>
+    Your type is actually: <b>${mixed[5]}</b><br><br>
+  `;
+
+  document.getElementById("result").innerHTML = output;
+}
+</script>
+
+</body>
+</html>
